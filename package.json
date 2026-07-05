@@ -1,0 +1,18 @@
+{
+  "name": "saga-orchestrator-monorepo",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev": "concurrently -n types,orchestrator,dashboard -c yellow,blue,green \"npm run dev -w packages/shared-types\" \"wait-on packages/shared-types/dist/index.js && npm run dev -w apps/orchestrator\" \"npm run dev -w apps/dashboard\"",
+    "build": "npm run build -w packages/shared-types && npm run build -w apps/orchestrator && npm run build -w apps/dashboard",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "eslint": "^8.57.0",
+    "@typescript-eslint/parser": "^7.18.0",
+    "@typescript-eslint/eslint-plugin": "^7.18.0",
+    "prettier": "^3.3.3",
+    "typescript": "^5.5.4"
+  }
+}
